@@ -1,0 +1,117 @@
+# data of the hybrid manufacturing systems #
+
+data;
+
+set G:= 1 2 3 4 5 6 ;
+set GG:= 1 2 3 4 5  ;
+
+set P := 1 2 3 4 5 6 ;
+
+set F := 1 2 3 4 5 6 7 8 9 10 11;
+
+set S := 1 2 3 4 5 6 7 8 9 10 11;
+
+set Q := 1 2 3 4 5 6 7 8 9 10;
+
+set W := 1 2 3 4 5 6 7 8 9;
+
+set T := 1 2 3;
+
+set M:= 1 2;
+
+# feature type data
+
+param FT :=
+1	0
+2	0
+3	0
+4	0
+5	0
+6	0
+7	0
+8	0
+9	1
+10	1
+11	1;
+
+# subtractive time (seconds) for machining features only
+
+let ST[1,1] := 281; 
+let ST[2,1] := 1.12; let ST[2,4] := 67; let ST[2,6] := 67; 
+let ST[3,1] := 67; let ST[3,3] := 67; let ST[3,4] := 82; let ST[3,5] := 82;
+let ST[4,1] := 82; 
+let ST[5,1] := 36; let ST[5,4] := 15; let ST[5,5] := 15; 
+let ST[6,1] := 1.6; 
+let ST[7,1] := 33; let ST[7,4] := 33; let ST[7,5] := 33; 
+let ST[8,1] := 37; let ST[8,3] := 37; let ST[8,4] := 37; let ST[8,5] := 37;
+
+# additive time (seconds) for additive features only
+let AT[9,2] := 90; 
+let AT[10,1] := 2310; 
+let AT[11,1] := 180; 
+
+
+# clamping time (seconds)
+#for {p in P} let CT[p]:= 10;
+
+# tool change time (seconds)
+let TC := 5;
+
+# material change time (seconds)
+let MC := 6;
+
+
+# feature accessibility data
+let FA[1,1] := 1; 
+let FA[2,1] := 1; let FA[2,4] := 1; let FA[2,6] := 1; 
+let FA[3,1] := 1; let FA[3,3] := 1; let FA[3,4] := 1; let FA[3,5] := 1;
+let FA[4,1] := 1; 
+let FA[5,1] := 1; let FA[5,4] := 1; let FA[5,5] := 1; 
+let FA[6,1] := 1; 
+let FA[7,1] := 1; let FA[7,4] := 1; let FA[7,5] := 1; 
+let FA[8,1] := 1; let FA[8,3] := 1; let FA[8,4] := 1; let FA[8,5] := 1;
+let FA[9,2] := 1; 
+let FA[10,1] := 1; 
+let FA[11,1] := 1; 
+
+# precedence relationship data
+let PR[1,10]:= 1;
+let PR[10,2]:= 1; let PR[10,3]:= 1; let PR[10,4]:= 1; let PR[10,5]:= 1; let PR[10,7]:= 1; let PR[10,8]:= 1;
+let PR[2,6]:= 1; let PR[2,11]:= 1;
+let PR[3,11]:= 1;
+let PR[4,11]:= 1;
+
+# tight tolerance relationship data
+
+let TR[2,3]:= 1;
+
+# cooling state data
+for {s in Q} let CS[10,s]:=1;
+
+# cooling time data
+let RT[10]:=30;
+
+# quality restriction
+
+let QR[4,11]:= 1;
+
+# support material
+
+
+
+# build material data;
+let BM[9, 1] := 1;
+let BM[10, 1] := 1;
+let BM[11, 2] := 1;
+
+# cutting tool data;
+let MT[1,1] := 1;
+let MT[2, 1] := 1;
+let MT[3,1] := 1;
+let MT[4, 1] := 1;
+let MT[5, 1] := 1;
+let MT[6, 2] := 1;
+let MT[7, 1] := 1;
+let MT[8, 1] := 1;
+
+
